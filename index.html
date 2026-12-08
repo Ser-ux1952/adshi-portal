@@ -315,6 +315,7 @@
   .card-body { flex: 1; min-width: 0; }
   .card-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-text); margin: 0 0 2px; letter-spacing: -0.01em; }
   .card-sub { font-size: 12.5px; color: var(--muted-text); margin: 0; }
+  .card-title, .card-sub { display: block; }
 
   .card-arrow {
     flex: none; width: 32px; height: 32px; border-radius: 50%;
@@ -587,6 +588,7 @@
   }
 
   .site-footer strong { color: var(--ink-text); font-weight: 700; }
+  .footer-admin { display: inline-block; margin-top: 8px; color: var(--muted-text); font-size: 11px; text-decoration: underline; }
   /* ===== Модальне вікно ===== */
   .modal-overlay {
     position: fixed;
@@ -3538,10 +3540,53 @@ load();renderShell();render();
 
     </section>
 
+    <!-- ===================== ADMIN ===================== -->
+    <section class="view" id="admin" hidden>
+
+      <header class="page-head">
+        <span class="eyebrow">Службовий розділ</span>
+        <h1 id="admin-title">Кабінет керівника АДШІ</h1>
+        <p>Таблиці відкриваються лише з акаунта керівника Академії. Для інших відвідувачів доступ закритий.</p>
+      </header>
+
+      <nav class="stack" aria-label="Кабінет керівника АДШІ">
+
+        <a class="card card--blue" href="https://docs.google.com/spreadsheets/d/1s-jB5voLjuqCV8Xizfg3y-4wNADEnQXdUf9mUOf7two/edit" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">🎓</span>
+          <span class="card-body">
+            <span class="card-title">Зареєстровані учні</span>
+            <span class="card-sub">Усі реєстрації учасників АДШІ</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card card--green" href="https://docs.google.com/spreadsheets/d/1C0E8OXLjbrufMx-giEf_at_v73QEGaP2c-LSHRCgOSQ/edit" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">👩‍🏫</span>
+          <span class="card-body">
+            <span class="card-title">Зареєстровані керівники проєктів</span>
+            <span class="card-sub">Представники навчальних закладів</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card card--orange" href="https://docs.google.com/spreadsheets/d/1v0u7Z8SjZ5LN3sjbVm4khjgRQ6NYP8UDq1XyPYfFHiU/edit" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">📊</span>
+          <span class="card-body">
+            <span class="card-title">Зареєстровані ідеї проєктів</span>
+            <span class="card-sub">База проєктів</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </nav>
+
+    </section>
+
   </div>
 
   <footer class="site-footer">
     Проєкт створюється при підтримці та участі IT-компанії <strong>QuartSoft</strong>
+    <br><a class="footer-admin" href="#admin">Кабінет керівника АДШІ</a>
   </footer>
 </main>
 
@@ -3566,7 +3611,7 @@ load();renderShell();render();
 
 <script>
 (function () {
-  var VIEWS = ['home', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'competitions', 'contacts', 'publications', 'director'];
+  var VIEWS = ['home', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'competitions', 'contacts', 'publications', 'director', 'admin'];
   var TITLES = {
     home: 'АДШІ — Академія дослідників штучного інтелекту',
     guide: 'Ознайомлення з Академією — АДШІ',
@@ -3578,7 +3623,8 @@ load();renderShell();render();
     competitions: 'Конкурси — АДШІ',
     contacts: 'Контакти — АДШІ',
     publications: 'Наукові збірники — АДШІ',
-    director: 'Про керівника Академії — АДШІ'
+    director: 'Про керівника Академії — АДШІ',
+    admin: 'Кабінет керівника — АДШІ'
   };
   var homeLink = document.getElementById('homeLink');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
