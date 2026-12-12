@@ -323,7 +323,12 @@
   .lightbox .lb-btn{position:absolute; background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer;}
   .lightbox .lb-close{top:16px; right:16px;} .lightbox .lb-prev{left:16px; top:50%;} .lightbox .lb-next{right:16px; top:50%;}
   .address{max-width:820px;} .address p{margin-bottom:12px;} .address ul{margin:0 0 12px 20px;}
-  details.address-wrap summary{cursor:pointer; font-weight:600; padding:4px 0;}
+  .gallery-modal{position:fixed; inset:0; z-index:900; background:var(--bg); display:flex; flex-direction:column;}
+  .gallery-modal[hidden]{display:none;}
+  .gm-head{padding:14px 0; border-bottom:1px solid var(--line);} .gm-row{display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  .gm-head h2{font-size:22px; margin:0;}
+  .gm-body{overflow:auto; flex:1; padding-bottom:30px;}
+  .gallery-group:first-child{margin-top:18px;}
   @media (max-width:720px){ .doc-grid{grid-template-columns:1fr;} }
 
 
@@ -371,11 +376,6 @@
       <div class="done-banner" role="status">
         <div class="done-badge" id="doneBadge"></div>
         <p id="doneText"></p>
-        <div class="done-actions">
-          <button class="btn btn-primary" type="button" data-nav="materials" id="doneProgram"></button>
-          <button class="btn btn-gold" type="button" data-nav="materials" id="doneCollection"></button>
-          <button class="btn btn-ghost" type="button" data-nav="materials" id="donePhotos"></button>
-        </div>
       </div>
 
       <p class="lede" id="homeLede"></p>
@@ -394,22 +394,6 @@
         <button class="btn btn-ghost" data-nav="about" id="ctaAbout"></button>
       </div>
         </div>
-
-    <!-- підсумки конференції: швидкий перехід до матеріалів -->
-    <div class="col-2 path-fork">
-      <div class="card path-card">
-        <div class="eyebrow"><span class="dash"></span><span id="pathAEyebrow"></span></div>
-        <h3 id="pathATitle"></h3>
-        <p id="pathAText"></p>
-        <button class="btn btn-primary" data-nav="materials" id="pathABtn"></button>
-      </div>
-      <div class="card path-card">
-        <div class="eyebrow"><span class="dash"></span><span id="pathBEyebrow"></span></div>
-        <h3 id="pathBTitle"></h3>
-        <p id="pathBText"></p>
-        <button class="btn btn-teal" data-nav="materials" data-scroll="galEyebrow" id="pathBBtn"></button>
-      </div>
-    </div>
 
     <div class="stat-grid">
       <div class="stat"><div class="n">5</div><div class="l" id="statSectionsL"></div></div>
@@ -582,17 +566,26 @@
           <a class="btn btn-ghost" href="docs/Collection_Modern_education_2026.pdf" download id="collDl"></a>
         </div>
       </div>
+      <div class="card doc-card">
+        <span class="doc-kind" id="addrKind"></span>
+        <h3 id="addrTitle"></h3>
+        <p id="addrDesc"></p>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="docs/Opening_address_Modern_education_2026.pdf" target="_blank" rel="noopener" id="addrOpen"></a>
+          <a class="btn btn-ghost" href="docs/Opening_address_Modern_education_2026.pdf" download id="addrDl"></a>
+        </div>
+      </div>
+      <div class="card doc-card">
+        <span class="doc-kind" id="photoKind"></span>
+        <h3 id="photoTitle"></h3>
+        <p id="photoDesc"></p>
+        <div class="doc-actions">
+          <button class="btn btn-gold" type="button" id="photoOpen"></button>
+          <button class="btn btn-ghost" type="button" id="photoSlides"></button>
+        </div>
+      </div>
     </div>
 
-    <div class="panel" style="margin-top:26px;">
-      <details class="address-wrap">
-        <summary id="addrSummary"></summary>
-        <div class="address" id="addrBody" style="margin-top:12px;"></div>
-      </details>
-    </div>
-
-    <div class="eyebrow" style="margin-top:34px;"><span class="dash"></span><span id="galEyebrow"></span></div>
-    <div id="galleryWrap"></div>
   </div>
 </section>
 
@@ -618,6 +611,14 @@
 </section>
 
 </main>
+
+<div class="gallery-modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-labelledby="galEyebrow">
+  <div class="gm-head"><div class="container gm-row">
+    <h2 id="galEyebrow"></h2>
+    <button class="btn btn-ghost" type="button" id="gmClose"></button>
+  </div></div>
+  <div class="gm-body"><div class="container" id="galleryWrap"></div></div>
+</div>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
   <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close">×</button>
@@ -936,7 +937,7 @@
         eyebrow:'Підсумки конференції', h2:'Програма, збірник і фото', lede:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. Тут розміщено програму роботи, електронний збірник наукових праць і світлини із засідань.',
         progKind:'Програма · PDF', progTitle:'Програма роботи конференції', progDesc:'Пленарне засідання, секції 1–2 та заочна секція: 72 доповіді.', open:'Відкрити ↗', dl:'Завантажити',
         collKind:'Збірник наукових праць · PDF', collTitle:'Збірник наукових праць XVIII Міжнародної наукової конференції', collDesc:'Електронне видання, 377 с. — Краматорськ: ДДМА, 2026. За ред. проф. С. В. Ковалевського та проф. P. Dašić.', collPending:'Збірник буде розміщено після рекомендації до друку вченою радою.',
-        addr:'Вступне слово організаційного комітету', pathAEyebrow:'Програма і збірник', pathATitle:'Матеріали конференції', pathAText:'Програма роботи та електронний збірник наукових праць (ISBN 978-617-7893-34-8) — для перегляду й завантаження у PDF.', pathABtn:'До матеріалів →', pathBEyebrow:'Фото', pathBTitle:'Світлини із засідань', pathBText:'Пленарне засідання та робота секцій 13–14 листопада 2026 року на платформі ZOOM.', pathBBtn:'Переглянути фото →', gallery:'Фото з конференції', photoOf:function(i,n){ return 'фото ' + i + ' з ' + n; } },
+        addr:'Вступне слово організаційного комітету', addrKind:'Вступне слово · PDF', addrTitle:'Вступне слово організаційного комітету', addrDesc:'Звернення оргкомітету до учасників XVIII Міжнародної наукової конференції.', photoKind:'Світлини · 16 фото', photoTitle:'Світлини із засідань', photoDesc:'Пленарне засідання 13.11.2026, секції 1 і 2 (13–14.11.2026).', photoOpen:'Переглянути ↗', photoSlides:'Слайд-шоу', close:'Закрити ×', pathAEyebrow:'Програма і збірник', pathATitle:'Матеріали конференції', pathAText:'Програма роботи та електронний збірник наукових праць (ISBN 978-617-7893-34-8) — для перегляду й завантаження у PDF.', pathABtn:'До матеріалів →', pathBEyebrow:'Фото', pathBTitle:'Світлини із засідань', pathBText:'Пленарне засідання та робота секцій 13–14 листопада 2026 року на платформі ZOOM.', pathBBtn:'Переглянути фото →', gallery:'Фото з конференції', photoOf:function(i,n){ return 'фото ' + i + ' з ' + n; } },
       themeTitle:'Перемкнути тему',
       langBtn:'EN', langTitle:'Switch to English',
       letterhead:'Вінницький національний технічний університет (Україна)',
@@ -1027,7 +1028,7 @@
         eyebrow:'Conference outcomes', h2:'Program, proceedings and photos', lede:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available here.',
         progKind:'Program · PDF', progTitle:'Conference program', progDesc:'Plenary session, Sections 1–2 and the correspondence session: 72 papers.', open:'Open ↗', dl:'Download',
         collKind:'Collection of scientific papers · PDF', collTitle:'Collection of Scientific Papers of the XVIII International Scientific Conference', collDesc:'Electronic edition, 377 p. — Kramatorsk: DSEA, 2026. Edited by Prof. S. V. Kovalevskyy and Prof. P. Dašić.', collPending:'The collection will be posted after it is recommended for publication by the Academic Council.',
-        addr:'Opening address of the Organizing Committee (in Ukrainian)', pathAEyebrow:'Program and proceedings', pathATitle:'Conference materials', pathAText:'The conference program and the electronic collection of scientific papers (ISBN 978-617-7893-34-8), to view or download as PDF.', pathABtn:'Go to materials →', pathBEyebrow:'Photos', pathBTitle:'Photos from the sessions', pathBText:'The plenary session and section meetings held on 13–14 November 2026 on the ZOOM platform.', pathBBtn:'View photos →', gallery:'Conference photos', photoOf:function(i,n){ return 'photo ' + i + ' of ' + n; } },
+        addr:'Opening address of the Organizing Committee (in Ukrainian)', addrKind:'Opening address · PDF', addrTitle:'Opening address of the Organizing Committee', addrDesc:'Address of the Organizing Committee to the participants (in Ukrainian).', photoKind:'Photos · 16 images', photoTitle:'Session photos', photoDesc:'Plenary session on 13.11.2026, Sections 1 and 2 (13–14.11.2026).', photoOpen:'View ↗', photoSlides:'Slideshow', close:'Close ×', pathAEyebrow:'Program and proceedings', pathATitle:'Conference materials', pathAText:'The conference program and the electronic collection of scientific papers (ISBN 978-617-7893-34-8), to view or download as PDF.', pathABtn:'Go to materials →', pathBEyebrow:'Photos', pathBTitle:'Photos from the sessions', pathBText:'The plenary session and section meetings held on 13–14 November 2026 on the ZOOM platform.', pathBBtn:'View photos →', gallery:'Conference photos', photoOf:function(i,n){ return 'photo ' + i + ' of ' + n; } },
       themeTitle:'Toggle theme',
       langBtn:'УКР', langTitle:'Перемкнути на українську',
       letterhead:'Vinnytsia National Technical University (Ukraine)',
@@ -1197,7 +1198,7 @@
     setText('homeTitle', t.homeTitle);
     setText('homeLede', t.homeLede);
     setText('doneBadge', t.mat.doneBadge); setText('doneText', t.mat.doneText);
-    setText('doneProgram', t.mat.doneProgram); setText('doneCollection', t.mat.doneCollection); setText('donePhotos', t.mat.donePhotos);
+
     setText('metaDatesK', t.metaDatesK); setText('metaDatesV', t.metaDatesV);
     setText('metaVenueK', t.metaVenueK); setText('metaVenueV', t.metaVenueV);
     setText('metaFormatK', t.metaFormatK); setText('metaFormatV', t.metaFormatV);
@@ -1470,16 +1471,10 @@
     var acts = document.getElementById('collActions');
     if(COLLECTION.approved){ setText('collDesc', m.collDesc); setText('collApproval', COLLECTION.approval[L]); acts.hidden = false; }
     else { setText('collDesc', m.collPending); setText('collApproval', ''); acts.hidden = true; }
-    setText('addrSummary', m.addr);
-    ['pathAEyebrow','pathATitle','pathAText','pathABtn','pathBEyebrow','pathBTitle','pathBText','pathBBtn'].forEach(function(k){ setText(k, m[k]); });
-    var ab = document.getElementById('addrBody'); ab.innerHTML = '';
-    var ul = null;
-    ADDRESS_UK.forEach(function(p){
-      var isItem = /;$/.test(p) || /^молоді науковці/.test(p);
-      if(isItem){ if(!ul){ ul = el('ul'); ab.appendChild(ul); } ul.appendChild(el('li',null,[p])); }
-      else { ul = null; ab.appendChild(el('p',null,[p])); }
-    });
-    ab.appendChild(el('p',{style:'font-style:italic;'},['З повагою, Організаційний комітет XVIII Міжнародної наукової конференції «Сучасна освіта — доступність, якість, визнання»']));
+    setText('addrKind', m.addrKind); setText('addrTitle', m.addrTitle); setText('addrDesc', m.addrDesc);
+    setText('addrOpen', m.open); setText('addrDl', m.dl);
+    setText('photoKind', m.photoKind); setText('photoTitle', m.photoTitle); setText('photoDesc', m.photoDesc);
+    setText('photoOpen', m.photoOpen); setText('photoSlides', m.photoSlides); setText('gmClose', m.close);
     setText('galEyebrow', m.gallery);
     var wrap = document.getElementById('galleryWrap'); wrap.innerHTML = '';
     LB_LIST = [];
@@ -1501,6 +1496,13 @@
   function openLb(i){ LB_IDX = i; showLb(); lb.hidden = false; }
   function closeLb(){ lb.hidden = true; }
   function stepLb(d){ LB_IDX = (LB_IDX + d + LB_LIST.length) % LB_LIST.length; showLb(); }
+  var gm = document.getElementById('galleryModal');
+  function openGm(){ gm.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('gmClose').focus(); }
+  function closeGm(){ gm.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('photoOpen').addEventListener('click', openGm);
+  document.getElementById('photoSlides').addEventListener('click', function(){ openLb(0); });
+  document.getElementById('gmClose').addEventListener('click', closeGm);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.hidden && !gm.hidden) closeGm(); });
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', function(){ stepLb(-1); });
   document.getElementById('lbNext').addEventListener('click', function(){ stepLb(1); });
