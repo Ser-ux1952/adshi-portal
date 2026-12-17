@@ -590,6 +590,28 @@
     .director-link-text, .announce-link-text { display: none; }
   }
 
+  /* ---------- Права колонка: Об'яви, Інструкція, Презентація ---------- */
+  .side-links { position: fixed; top: 22px; right: 80px; display: flex; flex-direction: column; gap: 12px; z-index: 20; }
+  .side-links .announce-link { position: static; }
+  .side-link-icon--blue { background: var(--periwinkle-soft) !important; }
+  .side-link-icon--green { background: var(--sage-soft) !important; }
+  @media (max-width: 1180px) {
+    .side-links { right: 16px; gap: 8px; }
+    .side-links .announce-link { flex-direction: row; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; }
+    .side-links .announce-link-icon { width: 32px; height: 32px; font-size: 17px; }
+    .side-links .announce-link-text { font-size: 12px; }
+  }
+  @media (max-width: 900px) {
+    .side-links { flex-direction: row; gap: 6px; }
+    .side-links .side-link { padding: 5px; }
+    .side-links .side-link .announce-link-text { display: none; }
+  }
+  @media (max-width: 560px) {
+    .side-links { top: 16px; right: 16px; flex-direction: row; gap: 6px; }
+    .side-links .announce-link { padding: 5px; }
+    .side-links .announce-link-text { display: none; }
+  }
+
   /* ---------- Резервний варіант без JavaScript ---------- */
 
   .site-footer {
@@ -739,10 +761,20 @@
   <span class="director-link-icon">👨‍🏫</span>
   <span class="director-link-text">Керівник АДШІ</span>
 </a>
+<div class="side-links">
 <a class="announce-link" href="https://docs.google.com/document/d/1UOtawi0sIEuItxtigOI4YwNg8FYRyJm_fVGspuMo5mk/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Об'яви Академії">
   <span class="announce-link-icon">📢</span>
   <span class="announce-link-text">Об'яви</span>
 </a>
+<a class="announce-link side-link" href="docs/instrukcia-koristuvacha-adshi.pdf" target="_blank" rel="noopener" aria-label="Інструкція користувача порталу (PDF)" title="Інструкція користувача порталу (PDF)">
+  <span class="announce-link-icon side-link-icon--blue">📘</span>
+  <span class="announce-link-text">Інструкція</span>
+</a>
+<a class="announce-link side-link" href="docs/adshi-zustrich-zaklady-fahovoi-osvity-2026-12-19.pdf" target="_blank" rel="noopener" aria-label="Презентація зустрічі 19.12.2026 (PDF)" title="Презентація: зустріч із закладами фахової освіти, 19.12.2026 (PDF)">
+  <span class="announce-link-icon side-link-icon--green">🎞️</span>
+  <span class="announce-link-text">Презентація</span>
+</a>
+</div>
 
 <main class="shell">
   <div class="wrap">
@@ -815,32 +847,6 @@
             <span class="card-sub">Створи проєкт або подай його на конкурс</span>
           </span>
           <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-
-      </nav>
-
-      <header class="page-head" style="margin-top: 14px; padding-bottom: 6px;">
-        <span class="eyebrow">📚 Корисні матеріали</span>
-      </header>
-
-      <nav class="stack" aria-label="Корисні матеріали">
-
-        <a class="card card--blue" href="docs/instrukcia-koristuvacha-adshi.pdf" target="_blank" rel="noopener">
-          <span class="card-icon" aria-hidden="true">📘</span>
-          <span class="card-body">
-            <span class="card-title">Інструкція користувача порталу</span>
-            <span class="card-sub">Як користуватися порталом: студенту і наставнику (PDF, 4 с.)</span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a class="card card--orange" href="docs/adshi-zustrich-zaklady-fahovoi-osvity-2026-12-19.pdf" target="_blank" rel="noopener">
-          <span class="card-icon" aria-hidden="true">🎞️</span>
-          <span class="card-body">
-            <span class="card-title">Презентація: зустріч із закладами фахової освіти</span>
-            <span class="card-sub">19 грудня 2026 · для викладачів коледжів (PDF)</span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
 
       </nav>
