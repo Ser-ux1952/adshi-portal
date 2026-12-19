@@ -749,6 +749,28 @@
 @media(max-width:980px){.adshi-labs-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.adshi-labs-grid{grid-template-columns:1fr}.adshi-lab-path{min-height:0}.adshi-lab-open[open] summary{padding:9px 12px}.adshi-lab-open[open] iframe{height:calc(100dvh - 48px)}}
 
+  /* ---- Schedule ---- */
+  .sch-next{background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-rest);padding:16px 18px;margin:0 0 14px;border-left:6px solid var(--blue)}
+  .sch-next b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .sch-next .sch-d{font-size:20px;font-weight:700;color:var(--text-main)}
+  .sch-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .sch-btn{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:var(--linen-dim);color:var(--text-main);cursor:pointer}
+  .sch-btn.is-on{background:var(--blue);color:#fff}
+  .sch-past{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--blue);padding:4px 4px 0;cursor:pointer;text-decoration:underline}
+  .sch-month{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:16px 4px 8px}
+  .sch-row{display:flex;gap:14px;background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-rest);padding:12px 16px;margin-bottom:8px}
+  .sch-row.is-past{opacity:.5}
+  .sch-row.is-next{box-shadow:0 0 0 2px var(--blue),var(--shadow-rest)}
+  .sch-date{min-width:54px;text-align:center;line-height:1.1}
+  .sch-date strong{display:block;font-size:24px;color:var(--text-main)}
+  .sch-date span{font-size:12px;color:var(--text-muted)}
+  .sch-items{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .sch-item{display:flex;gap:8px;align-items:baseline;font-size:15px;color:var(--text-main)}
+  .sch-tag{flex:none;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px}
+  .sch-tag.l0{background:var(--green-soft);color:#047857}
+  .sch-tag.l1{background:var(--orange-soft);color:#B45309}
+  .sch-tag.l2{background:var(--purple-soft);color:#BE185D}
+  .sch-time{font-size:12px;color:var(--text-muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1053,13 +1075,13 @@
           <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <a class="card card--green" href="https://drive.google.com/file/d/1DZBccHcSSSqSW4E3VcADXZS-x5cBq6Cj/view?usp=sharing" target="_blank" rel="noopener">
+        <a class="card card--green" href="#schedule">
           <span class="card-icon" aria-hidden="true">📅</span>
           <span class="card-body">
             <span class="card-title">Розклад вебінарів</span>
-            <span class="card-sub">Інтегрований план вебінарів 2026–2027</span>
+            <span class="card-sub">Дати й теми для рівнів I–III, 2026–2027</span>
           </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
 
         <a class="card card--orange" href="docs/adshi-zustrich-zaklady-fahovoi-osvity-2026-12-19.pdf" target="_blank" rel="noopener">
@@ -3324,13 +3346,13 @@ load();renderShell();render();
           <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <a class="card card--green" href="https://drive.google.com/file/d/1DZBccHcSSSqSW4E3VcADXZS-x5cBq6Cj/view?usp=sharing" target="_blank" rel="noopener">
+        <a class="card card--green" href="#schedule">
           <span class="card-icon" aria-hidden="true">📅</span>
           <span class="card-body">
             <span class="card-title">Розклад вебінарів</span>
-            <span class="card-sub">Інтегрований план вебінарів 2026–2027</span>
+            <span class="card-sub">Дати й теми для рівнів I–III, 2026–2027</span>
           </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
 
       </nav>
@@ -3410,6 +3432,37 @@ load();renderShell();render();
 
       </nav>
 
+    </section>
+
+
+    <!-- ===================== SCHEDULE ===================== -->
+    <section class="view" id="schedule" hidden>
+      <header class="page-head">
+        <span class="eyebrow">Вебінари</span>
+        <h1 id="schedule-title">Розклад вебінарів 2026–2027</h1>
+        <p>Суботи, онлайн у Google Meet. I і II рівні — 15:00–17:00, III рівень — 17:00–19:00 (за київським часом).</p>
+      </header>
+      <div class="sch-next" id="schNext" hidden></div>
+      <div class="sch-filter" role="group" aria-label="Фільтр за рівнем">
+        <button type="button" class="sch-btn is-on" data-l="all">Усі</button>
+        <button type="button" class="sch-btn" data-l="0">🌱 I рівень</button>
+        <button type="button" class="sch-btn" data-l="1">🚀 II рівень</button>
+        <button type="button" class="sch-btn" data-l="2">🎯 III рівень</button>
+      </div>
+      <button type="button" class="sch-past" id="schPast">Показати минулі вебінари</button>
+      <div class="sch-list" id="schList"></div>
+      <nav class="stack" style="margin-top:14px">
+        <a class="card card--purple" href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">🎥</span>
+          <span class="card-body"><span class="card-title">Онлайн-зустріч</span><span class="card-sub">Підключитись у Google Meet</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card card--green" href="docs/integrovanyi-plan-vebinariv-2026-2027.pdf" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">📄</span>
+          <span class="card-body"><span class="card-title">Інтегрований план вебінарів (PDF)</span><span class="card-sub">Повний план із логікою навчального року</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </section>
 
     <!-- ===================== CONTACTS ===================== -->
@@ -3805,7 +3858,7 @@ load();renderShell();render();
 
 <script>
 (function () {
-  var VIEWS = ['home', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
+  var VIEWS = ['home', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
   var TITLES = {
     home: 'АДШІ — Академія дослідників штучного інтелекту',
     guide: 'Ознайомлення з Академією — АДШІ',
@@ -3814,6 +3867,7 @@ load();renderShell();render();
     academy: 'Можливості Академії — АДШІ',
     'project-work': 'Проєктна робота — АДШІ',
     webinars: 'Вебінари — АДШІ',
+    schedule: 'Розклад вебінарів — АДШІ',
     competitions: 'Конкурси — АДШІ',
     contacts: 'Контакти — АДШІ',
     publications: 'Наукові збірники — АДШІ',
@@ -3975,6 +4029,42 @@ load();renderShell();render();
       }, function () { note.textContent = url ? 'Відкрито в новій вкладці.' : 'Не вдалося скопіювати — виділи текст інструкції нижче вручну.'; });
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var D=[["19.09.2026", "Відкриття нового 2026-2027 навчального року в АДШІ", "Відкриття нового 2026-2027 навчального року в АДШІ", "Відкриття нового 2026-2027 навчального року в АДШІ"], ["26.09.2026", "", "Лабораторія майбутніх ідей", "Стратегія сучасних AI-досліджень"], ["03.10.2026", "Перші кроки з ШІ", "", ""], ["10.10.2026", "", "Пошук наукової проблеми", "Науковий пошук і AI"], ["17.10.2026", "Світ очима штучного інтелекту", "", ""], ["24.10.2026", "", "Постановка задачі дослідження", "AI Research Canvas"], ["07.11.2026", "Створюємо перший проєкт", "", ""], ["14.11.2026", "", "Методи досліджень", "Digital Twins & AI"], ["21.11.2026", "Мистецтво ставити запитання AI", "", ""], ["28.11.2026", "", "Промпт-інжиніринг для дослідника", "Мультиагентні AI-системи"], ["05.12.2026", "Візуалізація ідей", "", ""], ["12.12.2026", "", "Побудова моделей", "Інженерія знань"], ["19.12.2026", "Мій перший постер", "", ""], ["26.12.2026", "", "AI Hackathon Junior", "AI Research Sprint"], ["09.01.2027", "", "", "Науковий семінар"], ["16.01.2027", "Проміжний захист", "", ""], ["23.01.2027", "", "Проміжна наукова сесія", "Публікації та Scopus"], ["06.02.2027", "Удосконалення проєкту", "", ""], ["13.02.2027", "", "Оптимізація моделей", "Machine Learning Workshop"], ["20.02.2027", "Консультації наставників", "", ""], ["27.02.2027", "", "Менторська практика", "AI Coding Lab"], ["06.03.2027", "Репетиція захисту", "", ""], ["13.03.2027", "", "TED-презентація", "Наукові презентації"], ["20.03.2027", "Фіналізація проєкту", "", ""], ["27.03.2027", "", "Підготовка конкурсної роботи", "AI Startup Laboratory"], ["03.04.2027", "Передзахист", "", ""], ["10.04.2027", "", "Передзахист", "Передзахист"], ["14.04.2027", "Форум «Молода наука – 2027» (14–16 квітня)", "Форум «Молода наука – 2027» (14–16 квітня)", "Форум «Молода наука – 2027» (14–16 квітня)"]];
+  var L=['I рівень','II рівень','III рівень'],T=['15:00–17:00','15:00–17:00','17:00–19:00'];
+  var M=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+  var MG=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+  var list=document.getElementById('schList'),nx=document.getElementById('schNext'),pb=document.getElementById('schPast'),lev='all',past=false;
+  function dt(s){var p=s.split('.');return new Date(+p[2],+p[1]-1,+p[0]);}
+  var today=new Date();today.setHours(0,0,0,0);
+  function draw(){
+    var rows=D.filter(function(r){return lev==='all'||r[1+ +lev];});
+    var next=null;rows.forEach(function(r){if(!next&&dt(r[0])>=today)next=r;});
+    var hasPast=rows.some(function(r){return dt(r[0])<today;});pb.hidden=!hasPast;
+    pb.textContent=past?'Сховати минулі вебінари':'Показати минулі вебінари';
+    if(!past)rows=rows.filter(function(r){return dt(r[0])>=today;});
+    var h='',mon='';
+    rows.forEach(function(r){
+      var d=dt(r[0]),m=M[d.getMonth()]+' '+d.getFullYear();
+      if(m!==mon){mon=m;h+='<div class="sch-month">'+m+'</div>';}
+      var cls='sch-row'+(d<today?' is-past':'')+(r===next?' is-next':'');
+      h+='<div class="'+cls+'"><div class="sch-date"><strong>'+d.getDate()+'</strong><span>'+MG[d.getMonth()]+'</span></div><div class="sch-items">';
+      for(var k=0;k<3;k++){if(r[k+1]&&(lev==='all'||+lev===k))h+='<div class="sch-item"><span class="sch-tag l'+k+'">'+L[k]+'</span><span>'+r[k+1]+' <span class="sch-time">'+T[k]+'</span></span></div>';}
+      h+='</div></div>';
+    });
+    list.innerHTML=h;
+    if(next){var d=dt(next[0]),it=[];for(var k=0;k<3;k++)if(next[k+1]&&(lev==='all'||+lev===k))it.push(L[k]+' — '+next[k+1]+' ('+T[k]+')');
+      nx.innerHTML='<b>Найближчий вебінар</b><div class="sch-d">'+next[0]+'</div><div>'+it.join('<br>')+'</div>';nx.hidden=false;}
+    else nx.hidden=true;
+  }
+  document.querySelectorAll('.sch-btn').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.sch-btn').forEach(function(x){x.classList.toggle('is-on',x===b);});lev=b.getAttribute('data-l');draw();});});
+  pb.addEventListener('click',function(){past=!past;draw();});
+  draw();
 })();
 </script>
 </body>
