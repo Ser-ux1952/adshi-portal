@@ -802,6 +802,15 @@
   #teachers .prog-card,#teachers .prog-h,#teachers .prog-note,#teachers .sch-next,#tchPlan{width:100%;box-sizing:border-box}
   #teachers .sch-next .sch-time{white-space:normal;font-size:13px;margin-top:4px}
   .tch-steps{margin:0;padding-left:22px} .tch-steps li{margin:0 0 8px} .tch-steps li:last-child{margin-bottom:0}
+  #announcements .prog-card,#announcements .prog-h,.ann-old{width:100%;box-sizing:border-box}
+  #announcements a{color:var(--blue);overflow-wrap:anywhere}
+  .ann-new{border-left:6px solid var(--blue)} .ann-new h2{font-size:20px;line-height:1.3;margin:0 0 10px} .ann-new p,.ann-body p{margin:0 0 10px} .ann-new ul,.ann-body ul,.ann-body ol{margin:0 0 10px;padding-left:22px}
+  .ann-new .ann-facts{list-style:none;padding:0} .ann-facts li{margin:0 0 5px}
+  .ann-date{display:block;font-size:13px;font-weight:700;color:var(--text-muted)}
+  .ann-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px!important}
+  #announcements .ann-btn{display:inline-block;background:var(--ink-text,#1E293B);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:11px 16px}
+  .ann-old{background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-rest);margin-bottom:10px;font-size:15px;line-height:1.5;color:var(--text-main)}
+  .ann-old summary{cursor:pointer;padding:14px 18px} .ann-old .ann-date{display:inline-block;min-width:84px;margin-right:6px} .ann-title{font-weight:600} .ann-body{padding:0 18px 8px}
   #teachers .prog-card a{color:var(--blue);overflow-wrap:anywhere}
 </style>
 </head>
@@ -817,7 +826,7 @@
   <span class="director-link-text">Керівник АДШІ</span>
 </a>
 <div class="side-links">
-<a class="announce-link" href="https://docs.google.com/document/d/1UOtawi0sIEuItxtigOI4YwNg8FYRyJm_fVGspuMo5mk/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Оголошення Академії">
+<a class="announce-link" href="#announcements" aria-label="Оголошення Академії">
   <span class="announce-link-icon">📢</span>
   <span class="announce-link-text">Оголошення</span>
 </a>
@@ -936,6 +945,123 @@
         </a>
 
       </nav>
+
+    </section>
+
+    <!-- ===================== ANNOUNCEMENTS ===================== -->
+    <!-- Нові оголошення додавати згори, одразу після цього заголовка; попереднє переносити в <details class="ann-old">. -->
+    <section class="view" id="announcements" hidden>
+
+      <header class="page-head">
+        <span class="eyebrow">Новини Академії</span>
+        <h1 id="announcements-title">Оголошення</h1>
+        <p>Зустрічі, вебінари, дедлайни та конкурси. Нові оголошення — згори.</p>
+      </header>
+
+      <article class="prog-card ann-new">
+        <p class="ann-date">9 січня 2027</p>
+        <h2>📢 9 січня стартує програма підвищення кваліфікації вчителів і викладачів</h2>
+        <p>Шановні колеги!</p>
+        <p>Учні та студенти дедалі частіше створюють проєкти зі штучним інтелектом, і їм потрібен педагог, який підкаже напрям. Академія дослідників штучного інтелекту (АДШІ) запрошує вас навчитися цього крок за кроком, разом із колегами.</p>
+        <ul class="ann-facts">
+          <li>🗓 <b>Субота, 9 січня 2027 року, 17:00–19:00</b></li>
+          <li>🎥 Онлайн, Google Meet: <a href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">meet.google.com/shd-mokr-hrf</a></li>
+          <li>📘 Обсяг: 45 годин (1,5 кредиту ЄКТС), січень–квітень 2027 року</li>
+          <li>✅ Участь безкоштовна</li>
+        </ul>
+        <p><b>Для кого:</b> вчителі шкіл, ліцеїв і гімназій, викладачі закладів професійної та фахової передвищої освіти.</p>
+        <p><b>На першій зустрічі:</b></p>
+        <ul>
+          <li>знайомство з програмою підвищення кваліфікації;</li>
+          <li>як отримати сертифікат і відповіді на запитання;</li>
+          <li>науковий семінар III рівня, на який запрошуємо й студентів.</li>
+        </ul>
+        <p>Керувати проєктом одразу не потрібно: спершу навчання.</p>
+        <p>🏅 <b>Сертифікат</b> отримує педагог, який зареєструвався на програму, згодом став керівником проєкту, допоміг зареєструватися учневі або студентові та представив з ним проєкт на конкурс «Ідеї майбутнього — 2027». Ідеї приймаємо до 28 лютого, роботи — до 10 березня 2027 року.</p>
+        <p class="ann-actions"><a class="ann-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScP3Aejxe5nAUJFGUxP0aqf1avsIDFXymSd1dQDbac-nRXEmQ/viewform" target="_blank" rel="noopener">✍️ Зареєструватися, 1–2 хвилини</a> <a href="#teachers">Докладно про програму →</a></p>
+      </article>
+
+      <h2 class="prog-h">Попередні оголошення</h2>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">26.12.2026</span><span class="ann-title">Дві зустрічі для молодих дослідників штучного інтелекту</span></summary>
+        <div class="ann-body">
+          <p>26 грудня в АДШІ — дві зустрічі для молодих дослідників штучного інтелекту! Запрошуємо учасників ІІ та ІІІ рівнів на чергові тематичні зустрічі.</p>
+          <p>Google Meet: <a href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">meet.google.com/shd-mokr-hrf</a></p>
+          <p><b>ІІ рівень — «Молоді науковці», 15:00–17:00</b><br>Тема: AI Hackathon Junior — командний виклик інновацій</p>
+          <p>Учасники працюватимуть у командах над пошуком ідей, формуванням інноваційних рішень та використанням інструментів штучного інтелекту для розв'язання практичних завдань. На особливу увагу заслуговуватимуть креативність, командна взаємодія та вміння перетворювати ідеї на проєктні пропозиції.</p>
+          <p><b>ІІІ рівень — Future AI Innovators, 17:00–19:00</b><br>Тема: AI Research Sprint — від дослідницької проблеми до концепції AI-прототипу</p>
+          <p>Зустріч буде присвячена інтенсивній роботі над дослідницькими проєктами: визначенню актуальної проблеми, формулюванню гіпотези, обґрунтуванню методів дослідження та розробленню концепції прототипу на основі штучного інтелекту.</p>
+          <p>Учасники матимуть можливість пройти основні етапи перетворення дослідницької ідеї на структуровану проєктну пропозицію.</p>
+          <p>Дві зустрічі — два рівні дослідницької діяльності — спільна мета: навчитися не лише використовувати штучний інтелект, а й створювати за його допомогою нові ідеї, технології та інноваційні рішення!</p>
+        </div>
+      </details>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">17.12.2026</span><span class="ann-title">Запрошення на онлайн-зустріч АДШІ 19 грудня</span></summary>
+        <div class="ann-body">
+          <p><b>Керівникам, методистам і викладачам фахових коледжів та закладів професійної (професійно-технічної) освіти</b></p>
+          <p>Шановні колеги!</p>
+          <p>Світ штучного інтелекту дедалі більше потребуватиме від людини творчості: у кожній справі і насамперед у професії. Ця творчість починається з інтересу і здивування, з бажання зрозуміти, як зробити краще.</p>
+          <p>Академія дослідників штучного інтелекту (АДШІ) запрошує вас на онлайн-зустріч, присвячену залученню студентів коледжів і закладів професійної освіти до проєктної роботи з використанням штучного інтелекту.</p>
+          <p><b>Дата і час:</b> 19 грудня 2026 року, 15:00 (за київським часом)<br><b>Формат:</b> онлайн, Google Meet: <a href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">meet.google.com/shd-mokr-hrf</a><br><b>Участь:</b> безкоштовна</p>
+          <p><b>На зустрічі ми розповімо</b></p>
+          <ul>
+            <li>що таке АДШІ і як працює портал Академії;</li>
+            <li>як студентові знайти ідею проєкту, навіть якщо її поки немає: на порталі допоможуть ШІ-помічник і «Майстер інновацій»;</li>
+            <li>як проходить робота над проєктом у лабораторіях порталу трьох рівнів, від ідеї до паспорта проєкту;</li>
+            <li>як узяти участь у конкурсі «Ідеї майбутнього — 2027» (фінал пройде в тому ж форматі, що й у 2026 році);</li>
+            <li>як викладачеві стати наставником проєкту й отримати сертифікат про підвищення кваліфікації на 45 годин.</li>
+          </ul>
+          <p><b>Хто може взяти участь.</b> Мінімальної кількості учасників немає: достатньо одного представника закладу, викладача чи методиста. Студенти можуть долучитися за бажанням.</p>
+          <p><a href="docs/adshi-zustrich-zaklady-fahovoi-osvity-2026-12-19.pdf" target="_blank" rel="noopener">Презентація зустрічі (PDF)</a></p>
+        </div>
+      </details>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">28.11.2026</span><span class="ann-title">Два заняття: промпт-інжиніринг і мультиагентні AI-системи</span></summary>
+        <div class="ann-body">
+          <p>Шановні слухачі, батьки, наставники та друзі АДШІ!</p>
+          <p>Запрошуємо вас завтра, 28 листопада 2026 року, на чергові онлайн-заняття Академії дослідників штучного інтелекту! Цього разу на вас чекають дві цікаві теми:</p>
+          <p><b>📘 I заняття, 15:00–17:00: «Промпт-інжиніринг для дослідника»</b><br>Як правильно формулювати запити до AI, керувати інтелектуальним діалогом та використовувати штучний інтелект у дослідницькій роботі.</p>
+          <p><b>🤖 II заняття, 17:00–19:00: «Мультиагентні AI-системи»</b><br>Як працюють команди інтелектуальних агентів, як вони взаємодіють між собою та допомагають розв'язувати складні завдання.</p>
+          <p>Ви можете долучитися до обох занять або обрати лише одне — відповідно до своїх інтересів та можливостей. Будемо раді всім, хто хоче розширити свої знання та долучитися до досліджень штучного інтелекту!</p>
+          <p>Google Meet: <a href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">meet.google.com/shd-mokr-hrf</a></p>
+        </div>
+      </details>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">21.11.2026</span><span class="ann-title">Заняття «Мистецтво ставити запитання AI»</span></summary>
+        <div class="ann-body">
+          <p>Шановні учасники АДШІ, батьки та наставники!</p>
+          <p>Нагадуємо, що завтра, 21 листопада 2026 року, о 15:00 відбудеться чергове заняття Академії дослідників штучного інтелекту (АДШІ). Тема заняття: «Мистецтво ставити запитання AI».</p>
+          <p>На учасників чекають практичні вправи, експерименти зі штучним інтелектом та створення власних дослідницьких запитів.</p>
+          <p>Час: 15:00–17:00. Google Meet: <a href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">meet.google.com/shd-mokr-hrf</a></p>
+          <p>До зустрічі! Будемо раді бачити всіх учасників!</p>
+        </div>
+      </details>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">07.11.2026</span><span class="ann-title">Створено інтерактивний тренажер «Мій перший AI-проєкт»</span></summary>
+        <div class="ann-body">
+          <p>Академія дослідників штучного інтелекту (АДШІ) підготувала новий інтерактивний навчальний інструмент — «Мій перший AI-проєкт».</p>
+          <p>Тренажер призначений для початківців, які прагнуть навчитися перетворювати власні ідеї на структуровані проєкти. Він не потребує попереднього досвіду програмування чи проєктної діяльності та може бути корисним для роботи над дослідницькими, технічними, освітніми й творчими задумами.</p>
+          <p>За допомогою тренажера можна послідовно пройти п'ять етапів:</p>
+          <ol><li>Знайти проблему.</li><li>Придумати рішення.</li><li>Спланувати прототип.</li><li>Перевірити ідею.</li><li>Сформувати паспорт проєкту.</li></ol>
+          <p>Для демонстрації повного циклу роботи наведено приклад «Світлячок — розумна зупинка».</p>
+          <p>Тренажер допомагає розвивати самостійність, творче та дослідницьке мислення, а також навички використання штучного інтелекту як помічника у проєктній діяльності.</p>
+          <p>Доступ до тренажера надаватиметься учасникам під час зустрічей АДШІ. Він стане практичним інструментом для продовження роботи над власними ідеями між вебінарами та підготовки проєктів до представлення на конкурсах Академії.</p>
+        </div>
+      </details>
+
+      <details class="ann-old">
+        <summary><span class="ann-date">29.10.2026</span><span class="ann-title">Портал АДШІ оновлено</span></summary>
+        <div class="ann-body">
+          <p>Матеріали Академії перенесено до нового акаунта. Нова пошта керівника АДШІ: kovalevskii61.doc@gmail.com.</p>
+          <p>Реєстрація на навчання, реєстрація ідей проєктів і запитання керівнику тепер працюють через нові форми на порталі. Якщо ви реєструвалися раніше, будь ласка, зареєструйтеся ще раз — це займе одну хвилину.</p>
+          <p>Запитання, ідеї та обговорення — у спільному документі «Загальне обговорення» на порталі.</p>
+        </div>
+      </details>
 
     </section>
 
@@ -4050,9 +4176,10 @@ load();renderShell();render();
 
 <script>
 (function () {
-  var VIEWS = ['home', 'teachers', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'program', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
+  var VIEWS = ['home', 'announcements', 'teachers', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'program', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
   var TITLES = {
     home: 'АДШІ — Академія дослідників штучного інтелекту',
+    announcements: 'Оголошення — АДШІ',
     teachers: 'Підвищення кваліфікації вчителів і викладачів — АДШІ',
     guide: 'Ознайомлення з Академією — АДШІ',
     study: 'Навчання і онлайн-зустрічі — АДШІ',
