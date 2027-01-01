@@ -1578,6 +1578,9 @@ footer{text-align:center;color:var(--muted);margin-top:22px;font-size:.85rem}
 &lt;/nav&gt;
 &lt;div class=&quot;callout&quot;&gt;&lt;b&gt;Пам’ятай!&lt;/b&gt;&lt;br&gt;ШІ — помічник. Автором і керівником ідеї є ти.&lt;/div&gt;
 &lt;p class=&quot;hint&quot;&gt;Можна повертатися до попередніх кроків і змінювати відповіді.&lt;/p&gt;
+&lt;p class=&quot;hint&quot; id=&quot;saveNote&quot; aria-live=&quot;polite&quot;&gt;💾 Відповіді зберігаються на цьому пристрої.&lt;/p&gt;
+&lt;button class=&quot;btn secondary&quot; type=&quot;button&quot; id=&quot;resetBtn&quot; style=&quot;width:100%&quot;&gt;↺ Почати спочатку&lt;/button&gt;
+&lt;p class=&quot;hint&quot;&gt;Працюєш на спільному комп’ютері? Збережи паспорт і натисни «Почати спочатку», щоб інші не бачили твоїх відповідей.&lt;/p&gt;
 &lt;/aside&gt;
 &lt;main class=&quot;main&quot;&gt;
 &lt;section class=&quot;step&quot; data-page=&quot;0&quot;&gt;
@@ -1702,12 +1705,22 @@ function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({
 function fields(){return [[&quot;Напрям&quot;,selected(&quot;area&quot;)],[&quot;Проблема&quot;,value(&quot;problem&quot;)],[&quot;Кому допомагає&quot;,value(&quot;who&quot;)],[&quot;Назва проєкту&quot;,value(&quot;title&quot;)],[&quot;Ідея та принцип роботи&quot;,value(&quot;idea&quot;)],[&quot;Роль ШІ&quot;,selected(&quot;ai&quot;)],[&quot;Особливість&quot;,value(&quot;special&quot;)],[&quot;Форма прототипу&quot;,selected(&quot;prototype&quot;)],[&quot;Вхідні дані&quot;,value(&quot;inputs&quot;)],[&quot;Очікуваний результат&quot;,value(&quot;output&quot;)],[&quot;Інструменти&quot;,value(&quot;tools&quot;)],[&quot;План перевірки&quot;,value(&quot;test&quot;)],[&quot;Критерій успіху&quot;,value(&quot;success&quot;)],[&quot;Можливі обмеження&quot;,value(&quot;risk&quot;)],[&quot;Наступне вдосконалення&quot;,value(&quot;nextIdea&quot;)]];}
 function renderPassport(){$(&quot;passportData&quot;).innerHTML=fields().map(([k,v])=&gt;&quot;&lt;dt&gt;&quot;+esc(k)+&quot;&lt;/dt&gt;&lt;dd&gt;&quot;+esc(v)+&quot;&lt;/dd&gt;&quot;).join(&quot;&quot;);}
 function update(){pages.forEach((p,i)=&gt;p.classList.toggle(&quot;hidden&quot;,i!==current));nav.forEach((b,i)=&gt;{b.classList.toggle(&quot;active&quot;,i===current);b.classList.toggle(&quot;done&quot;,i&lt;current);});$(&quot;pct&quot;).textContent=Math.round(current/4*100)+&quot;%&quot;;$(&quot;bar&quot;).style.width=(current/4*100)+&quot;%&quot;;$(&quot;prev&quot;).style.visibility=current===0?&quot;hidden&quot;:&quot;visible&quot;;$(&quot;next&quot;).textContent=current===3?&quot;Створити паспорт →&quot;:&quot;Далі →&quot;;$(&quot;stepActions&quot;).classList.toggle(&quot;hidden&quot;,current===4);if(current===4)renderPassport();}
-function go(n){current=Math.max(0,Math.min(4,n));update();window.scrollTo({top:0,behavior:&quot;smooth&quot;});}
+function go(n){current=Math.max(0,Math.min(4,n));update();save();window.scrollTo({top:0,behavior:&quot;smooth&quot;});}
 $(&quot;next&quot;).addEventListener(&quot;click&quot;,()=&gt;go(current+1));$(&quot;prev&quot;).addEventListener(&quot;click&quot;,()=&gt;go(current-1));nav.forEach(b=&gt;b.addEventListener(&quot;click&quot;,()=&gt;go(Number(b.dataset.step))));
 $(&quot;printBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;window.print());
 $(&quot;copyBtn&quot;).addEventListener(&quot;click&quot;,async()=&gt;{const t=&quot;АДШІ — ПАСПОРТ ПЕРШОГО ПРОЄКТУ\n\n&quot;+fields().map(([k,v])=&gt;k+&quot;: &quot;+v).join(&quot;\n\n&quot;);try{await navigator.clipboard.writeText(t);$(&quot;copyStatus&quot;).textContent=&quot;Паспорт скопійовано.&quot;;}catch(e){$(&quot;copyStatus&quot;).textContent=&quot;Копіювання недоступне. Скористайтеся друком у PDF.&quot;; }});
 $(&quot;workTab&quot;).addEventListener(&quot;click&quot;,()=&gt;{$(&quot;workView&quot;).classList.remove(&quot;hidden&quot;);$(&quot;exampleView&quot;).classList.add(&quot;hidden&quot;);$(&quot;workTab&quot;).classList.add(&quot;active&quot;);$(&quot;exampleTab&quot;).classList.remove(&quot;active&quot;);});
 $(&quot;exampleTab&quot;).addEventListener(&quot;click&quot;,()=&gt;{$(&quot;exampleView&quot;).classList.remove(&quot;hidden&quot;);$(&quot;workView&quot;).classList.add(&quot;hidden&quot;);$(&quot;exampleTab&quot;).classList.add(&quot;active&quot;);$(&quot;workTab&quot;).classList.remove(&quot;active&quot;);window.scrollTo({top:0,behavior:&quot;smooth&quot;});});
+// Автозбереження: лише в браузері на цьому пристрої
+const KEY=&quot;adshi-first-ai-lab-v1&quot;;
+const texts=Array.from(document.querySelectorAll(&quot;#workView textarea, #workView input[type=text]&quot;));
+const picks=Array.from(document.querySelectorAll(&quot;#workView input[type=radio], #workView input[type=checkbox]&quot;));
+function note(t){$(&quot;saveNote&quot;).textContent=t;}
+function save(){try{const d={step:current,text:{},pick:[]};texts.forEach(e=&gt;{d.text[e.id]=e.value;});picks.forEach(e=&gt;{if(e.checked)d.pick.push([e.name,e.value]);});localStorage.setItem(KEY,JSON.stringify(d));note(&quot;💾 Збережено на цьому пристрої.&quot;);}catch(e){note(&quot;⚠️ Автозбереження недоступне. Не закривай сторінку, доки не збережеш паспорт.&quot;);}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||&quot;null&quot;);if(!d||!d.text)return;texts.forEach(e=&gt;{if(typeof d.text[e.id]===&quot;string&quot;)e.value=d.text[e.id];});picks.forEach(e=&gt;{e.checked=(d.pick||[]).some(x=&gt;x[0]===e.name&amp;&amp;x[1]===e.value);});current=Math.max(0,Math.min(4,Number(d.step)||0));note(&quot;💾 Твої попередні відповіді відновлено.&quot;);}catch(e){}}
+$(&quot;workView&quot;).addEventListener(&quot;input&quot;,save);$(&quot;workView&quot;).addEventListener(&quot;change&quot;,save);
+$(&quot;resetBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{if(!window.confirm(&quot;Стерти всі відповіді й почати новий проєкт?&quot;))return;texts.forEach(e=&gt;{e.value=&quot;&quot;;});picks.forEach(e=&gt;{e.checked=false;});try{localStorage.removeItem(KEY);}catch(e){}go(0);try{localStorage.removeItem(KEY);}catch(e){}note(&quot;Починаємо новий проєкт.&quot;);});
+restore();
 update();
 })();
 &lt;/script&gt;
