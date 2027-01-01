@@ -799,8 +799,6 @@
   .prog-more summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:15px;padding:10px 4px}
   #program{width:100%}
   #teachers .prog-card,#teachers .prog-h,#teachers .prog-note,#teachers .sch-next,#tchPlan{width:100%;box-sizing:border-box}
-  .tch-entry{margin-bottom:22px}
-  #home .stack > .eyebrow{align-self:center;justify-self:center;margin:0 0 2px}
   #teachers .sch-next .sch-time{white-space:normal;font-size:13px;margin-top:4px}
   .tch-steps{margin:0;padding-left:22px} .tch-steps li{margin:0 0 8px} .tch-steps li:last-child{margin-bottom:0}
   #teachers .prog-card a{color:var(--blue);overflow-wrap:anywhere}
@@ -849,26 +847,22 @@
         </p>
       </div>
 
-      <nav class="stack tch-entry" aria-label="Вчителям і викладачам">
-        <span class="eyebrow">Вчителям і викладачам</span>
-        <a class="card card--green" href="#teachers">
-          <span class="card-icon" aria-hidden="true">👩‍🏫</span>
-          <span class="card-body">
-            <span class="card-title">Підвищення кваліфікації</span>
-            <span class="card-sub">Почніть роботу з АДШІ звідси: 45 годин, старт 9 січня о 17:00</span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
-
       <nav class="stack" aria-label="Основні розділи">
-        <span class="eyebrow">Учням і студентам</span>
 
         <a class="card card--blue" href="#guide">
           <span class="card-icon" aria-hidden="true">🗺️</span>
           <span class="card-body">
             <span class="card-title">Ознайомлення з Академією</span>
             <span class="card-sub">Дізнайся, що тебе чекає протягом навчального року</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card card--orange" href="#teachers">
+          <span class="card-icon" aria-hidden="true">👩‍🏫</span>
+          <span class="card-body">
+            <span class="card-title">Підвищення кваліфікації вчителів і викладачів</span>
+            <span class="card-sub">Для педагогів шкіл, коледжів і профтехосвіти: 45 годин, старт 9 січня о 17:00</span>
           </span>
           <span class="card-arrow" aria-hidden="true">→</span>
         </a>
@@ -949,7 +943,7 @@
 
       <header class="page-head">
         <span class="eyebrow">Вчителям і викладачам</span>
-        <h1 id="teachers-title">Підвищення кваліфікації</h1>
+        <h1 id="teachers-title">Підвищення кваліфікації вчителів і викладачів</h1>
         <p>З цієї програми починається ваша робота з АДШІ: ви навчаєтеся керувати дослідницькими проєктами молоді зі штучним інтелектом і готуєте проєкт зі своїм учнем або студентською командою.</p>
       </header>
 
@@ -991,7 +985,7 @@
       <h2 class="prog-h">Про програму</h2>
       <div class="prog-card">
         <p><b>«Методика організації та керівництва дослідницькими й інноваційними проєктами учнівської та студентської молоді із застосуванням штучного інтелекту»</b></p>
-        <p><b>Для кого:</b> вчителі шкіл, ліцеїв і гімназій (II рівень, учні 15–17 років) та викладачі закладів професійної, фахової передвищої і вищої освіти (III рівень, 18+).</p>
+        <p><b>Для кого:</b> вчителі шкіл, ліцеїв і гімназій (II рівень, учні 15–17 років) та викладачі закладів професійної та фахової передвищої освіти (III рівень, 18+).</p>
         <p><b>Обсяг:</b> 45 академічних годин (1,5 кредиту ЄКТС): 38 годин вебінарів (19 заходів по 2 години) і 7 годин самостійної роботи.</p>
         <p><b>Документ:</b> про підвищення кваліфікації, після виконання програми в повному обсязі та подання підсумкової роботи.</p>
       </div>
@@ -4031,7 +4025,7 @@ load();renderShell();render();
   var VIEWS = ['home', 'teachers', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'program', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
   var TITLES = {
     home: 'АДШІ — Академія дослідників штучного інтелекту',
-    teachers: 'Підвищення кваліфікації — АДШІ',
+    teachers: 'Підвищення кваліфікації вчителів і викладачів — АДШІ',
     guide: 'Ознайомлення з Академією — АДШІ',
     study: 'Навчання і онлайн-зустрічі — АДШІ',
     assistant: 'Потрібна допомога? — АДШІ',
