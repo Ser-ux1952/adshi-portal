@@ -798,6 +798,12 @@
   .prog-more{margin:18px 0 8px}
   .prog-more summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:15px;padding:10px 4px}
   #program{width:100%}
+  #teachers .prog-card,#teachers .prog-h,#teachers .prog-note,#teachers .sch-next,#tchPlan{width:100%;box-sizing:border-box}
+  .tch-entry{margin-bottom:22px}
+  #home .stack > .eyebrow{align-self:center;justify-self:center;margin:0 0 2px}
+  #teachers .sch-next .sch-time{white-space:normal;font-size:13px;margin-top:4px}
+  .tch-steps{margin:0;padding-left:22px} .tch-steps li{margin:0 0 8px} .tch-steps li:last-child{margin-bottom:0}
+  #teachers .prog-card a{color:var(--blue);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -843,7 +849,20 @@
         </p>
       </div>
 
+      <nav class="stack tch-entry" aria-label="Вчителям і викладачам">
+        <span class="eyebrow">Вчителям і викладачам</span>
+        <a class="card card--green" href="#teachers">
+          <span class="card-icon" aria-hidden="true">👩‍🏫</span>
+          <span class="card-body">
+            <span class="card-title">Підвищення кваліфікації</span>
+            <span class="card-sub">Почніть роботу з АДШІ звідси: 45 годин, старт 9 січня о 17:00</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
       <nav class="stack" aria-label="Основні розділи">
+        <span class="eyebrow">Учням і студентам</span>
 
         <a class="card card--blue" href="#guide">
           <span class="card-icon" aria-hidden="true">🗺️</span>
@@ -879,15 +898,6 @@
             <span class="card-sub">Рівні, реєстрація та вхід у Google Meet</span>
           </span>
           <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="card card--green" href="https://docs.google.com/forms/d/e/1FAIpQLSeTYtn_KWOYaYS9xuj080UNjL9Gy0VJFa22MvwdShuYVwmy3g/viewform" target="_blank" rel="noopener">
-          <span class="card-icon" aria-hidden="true">👩‍🏫</span>
-          <span class="card-body">
-            <span class="card-title">Реєстрація керівника проєкту</span>
-            <span class="card-sub">Для вчителів і наукових керівників учнів</span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a class="card card--orange" href="#project-work">
@@ -930,6 +940,92 @@
           <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
 
+      </nav>
+
+    </section>
+
+    <!-- ===================== TEACHERS ===================== -->
+    <section class="view" id="teachers" hidden>
+
+      <header class="page-head">
+        <span class="eyebrow">Вчителям і викладачам</span>
+        <h1 id="teachers-title">Підвищення кваліфікації</h1>
+        <p>З цієї програми починається ваша робота з АДШІ: ви навчаєтеся керувати дослідницькими проєктами молоді зі штучним інтелектом і готуєте проєкт зі своїм учнем або студентською командою.</p>
+      </header>
+
+      <div class="sch-next"><b>Старт програми</b>
+        <div class="sch-d">9 січня 2027, субота, 17:00–19:00</div>
+        <div class="sch-time">Онлайн у Google Meet, за київським часом. Участь безкоштовна.</div>
+      </div>
+
+      <nav class="stack" aria-label="Участь у програмі">
+        <a class="card card--green" href="https://docs.google.com/forms/d/e/1FAIpQLSeTYtn_KWOYaYS9xuj080UNjL9Gy0VJFa22MvwdShuYVwmy3g/viewform" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">✍️</span>
+          <span class="card-body">
+            <span class="card-title">Зареєструватися</span>
+            <span class="card-sub">Форма «Реєстрація керівника проєкту», близько 2 хвилин</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card card--purple" href="https://meet.google.com/shd-mokr-hrf" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">🎥</span>
+          <span class="card-body">
+            <span class="card-title">Онлайн-зустріч</span>
+            <span class="card-sub">Підключитись у Google Meet</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <p class="prog-note" style="margin-top:12px">У запитанні форми «Як ви готові долучатися до АДШІ?» оберіть «Інше» і напишіть <b>«підвищення кваліфікації»</b>.</p>
+
+      <h2 class="prog-h">Ваші кроки</h2>
+      <div class="prog-card"><ol class="tch-steps">
+        <li><b>Зареєструйтеся</b> за формою вище.</li>
+        <li><b>Приєднайтеся до старту 9 січня</b> о 17:00: знайомство з програмою і науковий семінар III рівня.</li>
+        <li><b>Беріть участь у вебінарах</b> із січня до квітня за календарем нижче.</li>
+        <li><b>Оберіть учня або студентську команду</b> і підготуйте проєктну пропозицію.</li>
+        <li><b>Подайте підсумкову роботу</b> на пошту керівника АДШІ: <a href="mailto:kovalevskii61.doc@gmail.com">kovalevskii61.doc@gmail.com</a>.</li>
+      </ol></div>
+
+      <h2 class="prog-h">Про програму</h2>
+      <div class="prog-card">
+        <p><b>«Методика організації та керівництва дослідницькими й інноваційними проєктами учнівської та студентської молоді із застосуванням штучного інтелекту»</b></p>
+        <p><b>Для кого:</b> вчителі шкіл, ліцеїв і гімназій (II рівень, учні 15–17 років) та викладачі закладів професійної, фахової передвищої і вищої освіти (III рівень, 18+).</p>
+        <p><b>Обсяг:</b> 45 академічних годин (1,5 кредиту ЄКТС): 38 годин вебінарів (19 заходів по 2 години) і 7 годин самостійної роботи.</p>
+        <p><b>Документ:</b> про підвищення кваліфікації, після виконання програми в повному обсязі та подання підсумкової роботи.</p>
+      </div>
+
+      <h2 class="prog-h">Підсумкова робота, 2–3 сторінки</h2>
+      <div class="prog-card"><ul>
+        <li><b>Назва проєкту</b>, який виконує або виконуватиме ваш учень чи команда.</li>
+        <li><b>Актуальність і мета:</b> яку проблему досліджує проєкт і що має отримати.</li>
+        <li><b>Індивідуальний план роботи:</b> етапи, очікувані результати, терміни.</li>
+      </ul></div>
+
+      <h2 class="prog-h">Календар програми</h2>
+      <p class="prog-note">I і II рівні: 15:00–17:00, III рівень: 17:00–19:00. Кожен захід триває 2 години.</p>
+      <div id="tchPlan"></div>
+
+      <h2 class="prog-h">Матеріали для роботи з учнями</h2>
+      <nav class="stack" aria-label="Матеріали">
+        <a class="card card--blue" href="#project-work">
+          <span class="card-icon" aria-hidden="true">🧪</span>
+          <span class="card-body">
+            <span class="card-title">Проєктна робота</span>
+            <span class="card-sub">Лабораторії трьох рівнів і реєстрація ідеї проєкту</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card card--orange" href="docs/instrukcia-koristuvacha-adshi.pdf" target="_blank" rel="noopener">
+          <span class="card-icon" aria-hidden="true">📘</span>
+          <span class="card-body">
+            <span class="card-title">Інструкція порталу</span>
+            <span class="card-sub">Як користуватися порталом АДШІ (PDF)</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
       </nav>
 
     </section>
@@ -3932,9 +4028,10 @@ load();renderShell();render();
 
 <script>
 (function () {
-  var VIEWS = ['home', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'program', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
+  var VIEWS = ['home', 'teachers', 'guide', 'study', 'assistant', 'academy', 'project-work', 'webinars', 'program', 'schedule', 'competitions', 'contacts', 'publications', 'director', 'admin', 'helper', 'innovator'];
   var TITLES = {
     home: 'АДШІ — Академія дослідників штучного інтелекту',
+    teachers: 'Підвищення кваліфікації — АДШІ',
     guide: 'Ознайомлення з Академією — АДШІ',
     study: 'Навчання і онлайн-зустрічі — АДШІ',
     assistant: 'Потрібна допомога? — АДШІ',
@@ -4171,6 +4268,23 @@ load();renderShell();render();
     document.querySelectorAll('#program .prog').forEach(function(a){a.hidden=a.getAttribute('data-l')!==l;});
     document.querySelectorAll('#program .sch-btn').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-pl')===l);});}
   window.addEventListener('hashchange',show);show();
+})();
+</script>
+<script>
+/* Підвищення кваліфікації: календар будується з Інтегрованого плану (ADSHI_PLAN), 09.01–10.04.2027 */
+(function(){
+  var box=document.getElementById('tchPlan'),D=window.ADSHI_PLAN||[];
+  var M=['січ','лют','бер','кві'],L=['I рівень','II рівень','III рівень'],T=['15:00','15:00','17:00'];
+  function dt(s){var p=s.split('.');return new Date(+p[2],+p[1]-1,+p[0]);}
+  var a=dt('09.01.2027'),b=dt('10.04.2027'),today=new Date(),h='',next=false;today.setHours(0,0,0,0);
+  D.forEach(function(r){
+    var d=dt(r[0]);if(d<a||d>b)return;
+    var past=d<today,n=!past&&!next;if(n)next=true;
+    h+='<div class="sch-row'+(past?' is-past':'')+(n?' is-next':'')+'"><div class="sch-date"><strong>'+d.getDate()+'</strong><span>'+M[d.getMonth()]+'</span></div><div class="sch-items">';
+    for(var k=0;k<3;k++)if(r[k+1])h+='<div class="sch-item"><span class="sch-tag l'+k+'">'+L[k]+'</span><span>'+r[k+1]+' <span class="sch-time">'+T[k]+'</span></span></div>';
+    h+='</div></div>';
+  });
+  box.innerHTML=h;
 })();
 </script>
 </body>
